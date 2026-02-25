@@ -1,9 +1,26 @@
 # ABN AMRO FE Assignment
 
+## How to view
+
+Visit https://startling-speculoos-aaf657.netlify.app/
+
+## How to run
+
+```bash
+npm install
+npm run dev
+```
+
+## How to test
+
+```bash
+npm test
+```
+
 ## Why I used this tech stack
 
-Although I have experience with different types of technology, my bread and butter is React.
-I wanted to show by doing this in Vue that I can quickly change to a new technology and that I am not limited to a specific framework.
+I have mostly worked with React in recent years, so I chose Vue for this assignment
+to demonstrate that I can pick up a new framework quickly and deliver quality work with it.
 
 ## Trade-offs
 
@@ -13,11 +30,10 @@ What I would do differently or improve with more time:
 
 The API allows fetching 250 shows at once. Without fetching all the shows that are available all at once, I cannot guarantee that I will have all the genres available. It is also not possible with this API to fetch shows by genre. For the sake of the assignment I decided I will fetch 3 pages to have a big enough sample size to work with.
 
-I realise this is something that can be further optimised to increase performance because now I am loading all the cards at once.
+### Rendering performance
 
-### Skip link
-
-If a user now wants to skip to the next genre with their keyboard, that person now needs to tab through the entire row. It would be nice to have a skip link for them on every row so they can easily move up and down through the page.
+Currently all 750 fetched shows are rendered at once. I would improve this by using an IntersectionObserver to only render more rows or shows when entering the viewport.
+Another way could also be using a library that already manages this really well.
 
 ### Scroll bar
 
@@ -29,19 +45,10 @@ I decided to add these arrow buttons on both sides to compensate for this lack o
 
 A library would be nice for dealing with requests. But for now I kept it simple and created my own state.
 
-## How to Run
+### Skip link
 
-```bash
-npm install
-npm run dev
-```
+If a user now wants to skip to the next genre with their keyboard, that person now needs to tab through the entire row. It would be nice to have a skip link for them on every row so they can easily move up and down through the page.
 
-## How to Test
+### TypeScript
 
-```bash
-npm test
-```
-
-## How to view
-
-Visit
+I would migrate to TypeScript for better type safety and maintainability
